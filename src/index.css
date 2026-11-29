@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/**
+  -content means entire group or parent container [nav]
+  -item means individual or parent container but within the group container [nav/ul/li]
+  -self means specific child container
+
+  -x = l%r
+  -y = t&b
+  -z = f&b
+**/
