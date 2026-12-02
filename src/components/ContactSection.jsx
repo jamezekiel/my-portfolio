@@ -15,6 +15,7 @@ import { db } from "../firebase";
 export function ContactSection() {
   // --- CONTACT FORM STATE (LEFT) ---
   const [formStatus, setFormStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
   // --- LIVE COMMENTS STATE (RIGHT) ---
   const [comments, setComments] = useState([]);
@@ -41,26 +42,33 @@ export function ContactSection() {
     return () => unsubscribe();
   }, []);
 
-  // Handle Contact Form Submit (Web3Forms)
+  // Save Contact Message directly to Firebase Firestore (No Web3Forms needed)
   const handleContactSubmit = async (e) => {
     e.preventDefault();
+    if (isSending) return;
+
+    setIsSending(true);
     setFormStatus("Sending...");
 
     const formData = new FormData(e.target);
-    // Paste your free key from https://web3forms.com below
-    formData.append("access_key", "YOUR_WEB3FORMS_ACCESS_KEY");
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const message = formData.get("message");
 
-    const response = await fetch("https://web3forms.com", {
-      method: "POST",
-      body: formData,
-    });
-
-    const data = await response.json();
-    if (data.success) {
-      setFormStatus("Message sent! I'll get back to you soon.");
+    try {
+      await addDoc(collection(db, "messages"), {
+        name: name.trim(),
+        email: email.trim(),
+        message: message.trim(),
+        createdAt: serverTimestamp(),
+      });
+      setFormStatus("Message sent! I'll check it soon.");
       e.target.reset();
-    } else {
-      setFormStatus("Something went wrong. Please try again.");
+    } catch (error) {
+      console.error("Error sending message:", error);
+      setFormStatus("Failed to send. Please try again.");
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -119,7 +127,7 @@ export function ContactSection() {
       </h1>
 
       <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
-        {/* LEFT SIDE: CONTACT FORM */}
+        {/* LEFT SIDE: CONTACT FORM (SAVES TO FIRESTORE 'messages') */}
         <div className="flex flex-col justify-between rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-6 font-['Bricolage_Grotesque'] backdrop-blur-md sm:p-8">
           <div>
             <h2 className="text-2xl font-bold text-white sm:text-3xl">
@@ -156,9 +164,10 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="mt-2 cursor-pointer rounded-full bg-white px-6 py-3 font-bold tracking-wider text-black transition hover:bg-gray-200"
+                disabled={isSending}
+                className="mt-2 cursor-pointer rounded-full bg-white px-6 py-3 font-bold tracking-wider text-black transition hover:bg-gray-200 disabled:opacity-50"
               >
-                SEND MESSAGE
+                {isSending ? "SENDING..." : "SEND MESSAGE"}
               </button>
 
               {formStatus && (
