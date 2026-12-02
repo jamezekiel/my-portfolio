@@ -74,9 +74,11 @@ export function AdminControls({ isAdmin, setIsAdmin }) {
               setError(false);
             }}
             aria-label="Cancel"
-            className="cursor-pointer px-1.5 py-1 text-sm text-gray-400 hover:text-white"
-          >
-            ✕
+            className="flex cursor-pointer items-center justify-center p-1 text-gray-400 transition hover:text-white">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-4">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
           </button>
         </form>
       )}

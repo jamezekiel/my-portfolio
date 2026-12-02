@@ -84,6 +84,7 @@ export function ContactSection() {
         message: commentText.trim(),
         likes: 0,
         dislikes: 0,
+        hidden: false,
         createdAt: serverTimestamp(),
       });
       setCommentText("");
@@ -94,7 +95,19 @@ export function ContactSection() {
     }
   };
 
-  // Admin Only: Delete a Live Comment
+  // Admin Only: Toggle Hide / Unhide on a Comment (Live for everyone)
+  const handleToggleHide = async (commentId, currentHidden) => {
+    if (!isAdmin) return;
+    try {
+      await updateDoc(doc(db, "comments", commentId), {
+        hidden: !currentHidden,
+      });
+    } catch (error) {
+      console.error("Error hiding/unhiding comment:", error);
+    }
+  };
+
+  // Admin Only: Permanently Delete a Comment
   const handleDeleteComment = async (commentId) => {
     if (!isAdmin) return;
     try {
@@ -127,7 +140,13 @@ export function ContactSection() {
     await updateDoc(commentRef, updates);
   };
 
-    return (
+  // Visitors only see unhidden comments; Admin sees all comments
+  const visibleComments = isAdmin
+    ? comments
+    : comments.filter((item) => !item.hidden);
+
+
+      return (
     <section
       id="Contact"
       className="mx-auto max-w-7xl px-6 py-16 sm:px-10 md:py-24"
@@ -138,7 +157,7 @@ export function ContactSection() {
 
       <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
         {/* LEFT SIDE: CONTACT FORM */}
-        <div className="flex flex-col justify-between rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-6 font-['Bricolage_Grotesque'] backdrop-blur-md sm:p-8">
+        <div className="flex flex-col justify-between rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-6 font-['Inter_Tight'] backdrop-blur-md sm:p-8">
           <div>
             <h2 className="text-2xl font-bold text-white sm:text-3xl">
               Send a Message
@@ -189,17 +208,18 @@ export function ContactSection() {
           </div>
         </div>
 
-        {/* RIGHT SIDE: LIVE PUBLIC COMMENTS WITH MOBILE & DESKTOP ADMIN MODERATION */}
-        <div className="flex flex-col rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-6 font-['Bricolage_Grotesque'] backdrop-blur-md sm:p-8">
+        {/* RIGHT SIDE: LIVE PUBLIC COMMENTS WITH ADMIN HIDE/UNHIDE & DELETE */}
+        <div className="flex flex-col rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-6 font-['Inter_Tight'] backdrop-blur-md sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-2xl font-bold text-white sm:text-3xl">
               Live Wall
             </h2>
-            <div className="flex items-center gap-2">
-              <span className="flex items-center gap-2 rounded-full border border-gray-700 bg-black/50 px-3 py-1 text-xs text-gray-300">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="flex items-center gap-2 rounded-full border border-gray-700 bg-black/50 px-3 py-1.5 text-xs text-gray-300">
                 <span className="size-2 animate-pulse rounded-full bg-green-400"></span>
-                {comments.length} Comments
+                {visibleComments.length} Comments
               </span>
+
               <AdminControls isAdmin={isAdmin} setIsAdmin={setIsAdmin} />
             </div>
           </div>
@@ -242,62 +262,107 @@ export function ContactSection() {
 
           {/* Live Scrollable Comment Feed */}
           <div className="mt-6 flex max-h-80 flex-col gap-3 overflow-y-auto pr-1">
-            {comments.length === 0 ? (
+            {visibleComments.length === 0 ? (
               <p className="py-8 text-center text-sm text-gray-500">
                 No comments yet. Be the first to leave one!
               </p>
             ) : (
-              comments.map((item) => (
+              visibleComments.map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between gap-3 rounded-2xl border border-gray-800 bg-black/50 p-4 sm:flex-row sm:items-start sm:gap-4"
+                  className={`flex flex-col justify-between gap-3 rounded-2xl border p-4 transition sm:flex-row sm:items-start sm:gap-4 ${
+                    item.hidden
+                      ? "border-yellow-500/40 bg-black/30 opacity-60"
+                      : "border-gray-800 bg-black/50"
+                  }`}
                 >
-                  {/* Top / Left: Name & Message */}
+                  {/* Top / Left: Name, Hidden Badge (Admin only), & Message */}
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold text-white">{item.name}</p>
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-bold text-white">{item.name}</p>
+                      {isAdmin && item.hidden && (
+                        <span className="rounded-full border border-yellow-500/50 bg-yellow-500/20 px-2 py-0.5 text-[10px] font-semibold text-yellow-300">
+                          Hidden from public
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1 wrap-break-word text-sm text-gray-300">
                       {item.message}
                     </p>
                   </div>
 
-                  {/* Bottom / Right: Like, Dislike, and Admin-Only Delete Button */}
-                  <div className="flex shrink-0 items-center justify-end gap-2">
-                    <button
+                  {/* Bottom / Right: Like, Dislike, and Admin Hide/Unhide + Delete */}
+                  <div className="flex flex-wrap shrink-0 items-center justify-end gap-2">
+                                        <button
                       type="button"
                       onClick={() => handleVote(item.id, "like")}
-                      className={`flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
+                      aria-label="Like comment"
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                         voted[item.id] === "like"
                           ? "border-white bg-white text-black"
                           : "border-gray-700 bg-gray-900 text-gray-300 hover:border-gray-400"
                       }`}
                     >
-                      <span>👍</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="size-3.5"
+                      >
+                        <path d="M7 10v12" />
+                        <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+                      </svg>
                       <span>{item.likes || 0}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleVote(item.id, "dislike")}
-                      className={`flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
+                      aria-label="Dislike comment"
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                         voted[item.id] === "dislike"
                           ? "border-white bg-white text-black"
                           : "border-gray-700 bg-gray-900 text-gray-300 hover:border-gray-400"
                       }`}
                     >
-                      <span>👎</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="size-3.5"
+                      >
+                        <path d="M17 14V2" />
+                        <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
+                      </svg>
                       <span>{item.dislikes || 0}</span>
                     </button>
 
-                    {/* ONLY VISIBLE WHEN ADMIN IS UNLOCKED */}
+
+                    {/* ADMIN-ONLY HIDE / UNHIDE & DELETE BUTTONS */}
                     {isAdmin && (
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteComment(item.id)}
-                        title="Delete comment"
-                        className="cursor-pointer rounded-full border border-red-500/50 bg-red-500/20 px-3 py-1.5 text-xs font-bold text-red-400 transition active:scale-95 hover:bg-red-600 hover:text-white"
-                      >
-                        Delete
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleHide(item.id, item.hidden)}
+                          className="cursor-pointer rounded-full border border-yellow-500/50 bg-yellow-500/20 px-3 py-1.5 text-xs font-bold text-yellow-300 transition active:scale-95 hover:bg-yellow-500 hover:text-black"
+                        >
+                          {item.hidden ? "Unhide" : "Hide"}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteComment(item.id)}
+                          className="cursor-pointer rounded-full border border-red-500/50 bg-red-500/20 px-3 py-1.5 text-xs font-bold text-red-400 transition active:scale-95 hover:bg-red-600 hover:text-white"
+                        >
+                          Delete
+                        </button>
+                      </>
                     )}
                   </div>
                 </div>
