@@ -3,6 +3,7 @@ import { TypingText } from "./components/TypingText.jsx";
 import { TabToggle } from "./components/TabToggle.jsx";
 import { PortfolioCard } from "./components/PortfolioCard.jsx";
 import { ContactSection } from "./components/ContactSection.jsx";
+import { Footer } from "./components/Footer.jsx";
 
 function App() {
   const [activeTab, setActiveTab] = useState("projects");
@@ -36,7 +37,7 @@ function App() {
       </nav>
 
       {/* HERO SECTION */}
-      <header className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-6 py-12 sm:px-10 md:py-16 lg:flex-row lg:gap-12 lg:px-16 xl:py-24">
+      <header className="mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-8 px-6 py-12 sm:px-10 md:py-16 lg:flex-row lg:gap-12 lg:px-16 xl:py-24">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <h1 className="mt-0 font-['Gasoek_One'] text-2xl leading-tight text-gray-100 sm:text-4xl md:text-6xl lg:text-6xl xl:text-7xl">
             Hello, World! <br /> I'm JAMES EZEKIEL JUMAWAN
@@ -155,6 +156,9 @@ function App() {
 
       {/* CONTACT & LIVE WALL SECTION */}
       <ContactSection />
+
+      {/* FOOTER */}
+      <Footer />
     </div>
   );
 }
