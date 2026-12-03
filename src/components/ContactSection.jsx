@@ -213,7 +213,7 @@ export function ContactSection() {
         <div className="flex flex-col rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-5 font-['Inter_Tight'] backdrop-blur-md sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-2xl font-bold text-white sm:text-3xl">
-              Live Wall
+              Comments
             </h2>
             <div className="flex flex-wrap items-center gap-2">
               <span className="flex items-center gap-2 rounded-full border border-gray-700 bg-black/50 px-3 py-1.5 text-xs text-gray-300">
@@ -226,7 +226,7 @@ export function ContactSection() {
           </div>
 
           <p className="mt-2 text-sm text-gray-400 sm:text-base">
-            Leave a public note—no login needed, visible to everyone!
+            Leave a comment below! Your feedback is valuable and helps me improve.
           </p>
 
           {/* Post Comment Form (Fixed for Mobile) */}
