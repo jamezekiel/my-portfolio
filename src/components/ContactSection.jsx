@@ -144,12 +144,10 @@ export function ContactSection() {
   const visibleComments = isAdmin
     ? comments
     : comments.filter((item) => !item.hidden);
-
-
-      return (
+  return (
     <section
       id="Contact"
-      className="mx-auto max-w-7xl px-6 py-16 sm:px-10 md:py-24"
+      className="mx-auto max-w-7xl px-4 py-16 sm:px-10 md:py-24"
     >
       <h1 className="text-center font-['Gasoek_One'] text-4xl text-gray-200 sm:text-5xl md:text-6xl xl:text-8xl">
         CONTACT
@@ -157,7 +155,7 @@ export function ContactSection() {
 
       <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
         {/* LEFT SIDE: CONTACT FORM */}
-        <div className="flex flex-col justify-between rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-6 font-['Inter_Tight'] backdrop-blur-md sm:p-8">
+        <div className="flex flex-col justify-between rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-5 font-['Inter_Tight'] backdrop-blur-md sm:p-8">
           <div>
             <h2 className="text-2xl font-bold text-white sm:text-3xl">
               Send a Message
@@ -166,13 +164,16 @@ export function ContactSection() {
               Have a project idea or want to collaborate? Reach out directly.
             </p>
 
-            <form onSubmit={handleContactSubmit} className="mt-6 flex flex-col gap-4">
+            <form
+              onSubmit={handleContactSubmit}
+              className="mt-6 flex flex-col gap-4"
+            >
               <input
                 type="text"
                 name="name"
                 required
                 placeholder="Your Name"
-                className="rounded-xl border border-gray-800 bg-black/60 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
+                className="w-full min-w-0 rounded-xl border border-gray-800 bg-black/60 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
               />
 
               <input
@@ -180,7 +181,7 @@ export function ContactSection() {
                 name="email"
                 required
                 placeholder="Your Email"
-                className="rounded-xl border border-gray-800 bg-black/60 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
+                className="w-full min-w-0 rounded-xl border border-gray-800 bg-black/60 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
               />
 
               <textarea
@@ -188,13 +189,13 @@ export function ContactSection() {
                 rows="5"
                 required
                 placeholder="Write your message..."
-                className="resize-none rounded-xl border border-gray-800 bg-black/60 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
+                className="w-full min-w-0 resize-none rounded-xl border border-gray-800 bg-black/60 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
               ></textarea>
 
               <button
                 type="submit"
                 disabled={isSending}
-                className="mt-2 cursor-pointer rounded-full bg-white px-6 py-3 font-bold tracking-wider text-black transition active:scale-95 hover:bg-gray-200 disabled:opacity-50"
+                className="mt-2 w-full cursor-pointer rounded-full bg-white px-6 py-3 font-bold tracking-wider text-black transition active:scale-95 hover:bg-gray-200 disabled:opacity-50"
               >
                 {isSending ? "SENDING..." : "SEND MESSAGE"}
               </button>
@@ -209,7 +210,7 @@ export function ContactSection() {
         </div>
 
         {/* RIGHT SIDE: LIVE PUBLIC COMMENTS WITH ADMIN HIDE/UNHIDE & DELETE */}
-        <div className="flex flex-col rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-6 font-['Inter_Tight'] backdrop-blur-md sm:p-8">
+        <div className="flex flex-col rounded-3xl border-2 border-gray-800 bg-gray-900/40 p-5 font-['Inter_Tight'] backdrop-blur-md sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-2xl font-bold text-white sm:text-3xl">
               Live Wall
@@ -228,7 +229,7 @@ export function ContactSection() {
             Leave a public note—no login needed, visible to everyone!
           </p>
 
-          {/* Post Comment Form */}
+          {/* Post Comment Form (Fixed for Mobile) */}
           <form onSubmit={handlePostComment} className="mt-5 flex flex-col gap-3">
             <input
               type="text"
@@ -237,10 +238,10 @@ export function ContactSection() {
               value={viewerName}
               onChange={(e) => setViewerName(e.target.value)}
               placeholder="Your Name"
-              className="rounded-xl border border-gray-800 bg-black/60 px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
+              className="w-full min-w-0 rounded-xl border border-gray-800 bg-black/60 px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
             />
 
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 type="text"
                 required
@@ -248,18 +249,17 @@ export function ContactSection() {
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder="Write a comment..."
-                className="flex-1 rounded-xl border border-gray-800 bg-black/60 px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
+                className="w-full min-w-0 flex-1 rounded-xl border border-gray-800 bg-black/60 px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition focus:border-gray-400"
               />
               <button
                 type="submit"
                 disabled={isPosting}
-                className="cursor-pointer rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-black transition active:scale-95 hover:bg-gray-200 disabled:opacity-50"
+                className="w-full shrink-0 cursor-pointer rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-black transition active:scale-95 hover:bg-gray-200 disabled:opacity-50 sm:w-auto"
               >
                 {isPosting ? "..." : "POST"}
               </button>
             </div>
           </form>
-
           {/* Live Scrollable Comment Feed */}
           <div className="mt-6 flex max-h-80 flex-col gap-3 overflow-y-auto pr-1">
             {visibleComments.length === 0 ? (
@@ -292,8 +292,8 @@ export function ContactSection() {
                   </div>
 
                   {/* Bottom / Right: Like, Dislike, and Admin Hide/Unhide + Delete */}
-                  <div className="flex flex-wrap shrink-0 items-center justify-end gap-2">
-                                        <button
+                  <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                    <button
                       type="button"
                       onClick={() => handleVote(item.id, "like")}
                       aria-label="Like comment"
@@ -342,7 +342,6 @@ export function ContactSection() {
                       </svg>
                       <span>{item.dislikes || 0}</span>
                     </button>
-
 
                     {/* ADMIN-ONLY HIDE / UNHIDE & DELETE BUTTONS */}
                     {isAdmin && (

@@ -17,7 +17,7 @@ export function Footer() {
             href="#Home"
             className="font-['Gasoek_One'] text-xl tracking-wide text-white transition hover:text-gray-300 sm:text-2xl"
           >
-            JAMES EZEKIEL
+            JAMES EZEKIEL JUMAWAN
           </a>
           <p className="mt-2 text-xs text-gray-400 sm:text-sm">
             © {new Date().getFullYear()} James Ezekiel Jumawan. Built with React & Tailwind CSS.
