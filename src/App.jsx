@@ -61,7 +61,7 @@ function App() {
         <img
           src="/my-photo.png"
           alt="James Ezekiel Jumawan"
-          className="h-56 w-56 shrink-0 object-cover min-[375px]:h-94 min-[375px]:w-94 sm:h-92 sm:w-92 md:h-80 md:w-80 lg:h-105 lg:w-105 xl:h-140 xl:w-140"
+          className="h-56 w-56 shrink-0 object-cover min-[320px]:h-72 min-[320px]:w-72 sm:h-92 sm:w-92 md:h-80 md:w-80 lg:h-105 lg:w-105 xl:h-140 xl:w-140"
         />
       </header>
 
