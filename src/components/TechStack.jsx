@@ -85,6 +85,36 @@ const TECH_ITEMS = [
       </svg>
     ),
   },
+  {
+    name: "CLAUDE",
+    category: "AI Assistant",
+    glow: "hover:border-orange-400/60 hover:shadow-[0_0_25px_rgba(217,119,87,0.2)]",
+    svg: (
+      <svg viewBox="0 0 24 24" className="size-10 shrink-0 text-[#D97757]" fill="currentColor">
+        <path d="M12 2c.55 0 1 .45 1 1v5.17l3.66-3.66a1 1 0 1 1 1.41 1.41L14.41 9.59l5.01-1.34a1 1 0 1 1 .52 1.93L14.93 11.5l5.01 1.34a1 1 0 1 1-.52 1.93l-5.01-1.34 3.66 3.66a1 1 0 1 1-1.41 1.41L13 14.83V20a1 1 0 1 1-2 0v-5.17l-3.66 3.66a1 1 0 1 1-1.41-1.41l3.66-3.66-5.01 1.34a1 1 0 1 1-.52-1.93L9.07 11.5 4.06 10.16a1 1 0 1 1 .52-1.93l5.01 1.34-3.66-3.66a1 1 0 1 1 1.41-1.41L11 8.17V3c0-.55.45-1 1-1Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "GEMINI",
+    category: "AI Assistant",
+    glow: "hover:border-indigo-400/60 hover:shadow-[0_0_25px_rgba(129,140,248,0.2)]",
+    svg: (
+      <svg viewBox="0 0 24 24" className="size-10 shrink-0" fill="none">
+        <defs>
+          <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#4285F4" />
+            <stop offset="50%" stopColor="#9B72CB" />
+            <stop offset="100%" stopColor="#D96570" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M12 2C12.35 7.45 16.55 11.65 22 12C16.55 12.35 12.35 16.55 12 22C11.65 16.55 7.45 12.35 2 12C7.45 11.65 11.65 7.45 12 2Z"
+          fill="url(#geminiGrad)"
+        />
+      </svg>
+    ),
+  },
 ];
 
 export function TechStack() {
